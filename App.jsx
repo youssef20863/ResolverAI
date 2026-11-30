@@ -50,8 +50,11 @@ export default function App() {
   const [errorMsg, setErrorMsg] = useState("");
 
   const filteredCases = cases.filter((c) => {
-    const matchesSearch = c.title.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesDomain = selectedDomain === "All Domains" || c.domain === selectedDomain;
+    const matchesSearch = c.title
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase());
+    const matchesDomain =
+      selectedDomain === "All Domains" || c.domain === selectedDomain;
     return matchesSearch && matchesDomain;
   });
 
@@ -70,7 +73,9 @@ export default function App() {
   };
 
   const handleRunAnalysis = async (customPrompt) => {
-    const textToAnalyze = (typeof customPrompt === "string" ? customPrompt : problemText).trim();
+    const textToAnalyze = (
+      typeof customPrompt === "string" ? customPrompt : problemText
+    ).trim();
     if (!textToAnalyze) {
       setErrorMsg("Please enter a problem statement first.");
       return;
@@ -93,20 +98,27 @@ export default function App() {
 
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(data.detail || data.message || "Analysis request failed.");
+        throw new Error(
+          data.detail || data.message || "Analysis request failed."
+        );
       }
 
       const formattedResult =
         typeof data === "string"
           ? data
-          : data.solution || data.result || data.answer || JSON.stringify(data, null, 2);
+          : data.solution ||
+            data.result ||
+            data.answer ||
+            JSON.stringify(data, null, 2);
 
       setAnalysisResult(formattedResult);
 
       const newCase = {
         id: Date.now().toString(),
         title:
-          textToAnalyze.length > 34 ? `${textToAnalyze.slice(0, 34)}...` : textToAnalyze,
+          textToAnalyze.length > 34
+            ? `${textToAnalyze.slice(0, 34)}...`
+            : textToAnalyze,
         domain: selectedDomain === "All Domains" ? "General" : selectedDomain,
         date: "Today",
         prompt: textToAnalyze,
@@ -180,7 +192,9 @@ export default function App() {
               <span className="text-[11px] font-semibold text-slate-400">
                 Case History
               </span>
-              <span className="text-[11px] text-slate-400">{filteredCases.length}</span>
+              <span className="text-[11px] text-slate-400">
+                {filteredCases.length}
+              </span>
             </div>
 
             <div className="space-y-1">
@@ -194,7 +208,9 @@ export default function App() {
                       : "hover:bg-slate-50 text-slate-800"
                   }`}
                 >
-                  <div className="text-[12px] font-semibold truncate">{item.title}</div>
+                  <div className="text-[12px] font-semibold truncate">
+                    {item.title}
+                  </div>
                   <div className="text-[11px] text-slate-400 mt-0.5">
                     {item.domain} · {item.date}
                   </div>
@@ -315,8 +331,9 @@ export default function App() {
             numbers, and hard constraints.
           </h1>
           <p className="mt-2.5 text-[13.5px] text-slate-500 max-w-2xl">
-            Separates surface symptoms from root causes, verifies budgets and timelines with safe
-            expression evaluation, and delivers localized reports in your chosen output language.
+            Separates surface symptoms from root causes, verifies budgets and
+            timelines with safe expression evaluation, and delivers localized
+            reports in your chosen output language.
           </p>
 
           {/* Composer Card */}
@@ -376,9 +393,18 @@ export default function App() {
             {/* Card Footer */}
             <div className="px-4 py-2.5 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between gap-3">
               <div className="text-[11px] text-slate-400">
-                Press <span className="font-semibold text-slate-500">Ctrl + Enter</span> (or{" "}
-                <span className="font-semibold text-slate-500">Cmd + Enter</span>) to analyze ·
-                Output in <span className="font-semibold text-slate-600">{outputLanguage}</span>
+                Press{" "}
+                <span className="font-semibold text-slate-500">
+                  Ctrl + Enter
+                </span>{" "}
+                (or{" "}
+                <span className="font-semibold text-slate-500">
+                  Cmd + Enter
+                </span>
+                ) to analyze · Output in{" "}
+                <span className="font-semibold text-slate-600">
+                  {outputLanguage}
+                </span>
               </div>
 
               <button
